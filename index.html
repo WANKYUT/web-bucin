@@ -3,161 +3,461 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Untuk Kamu ❤️</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{
+    box-sizing:border-box;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
+body{
+    margin:0;
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
 
     background:
-        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+        linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
         url("assets/background.jpg");
 
-    background-size: cover;
-    background-position: center;
+    background-size:cover;
+    background-position:center;
+
+    color:white;
 }
 
-.card {
-    width: 90%;
-    max-width: 420px;
-    padding: 30px 22px;
-    text-align: center;
-    color: white;
+.page{
+    position:absolute;
+    inset:0;
 
-    background: rgba(255,255,255,.15);
-    backdrop-filter: blur(10px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    border-radius: 25px;
-    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+    padding:20px;
+
+    text-align:center;
+
+    transition:.8s;
 }
 
-h1 {
-    font-size: 34px;
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.9);
 }
 
-p {
-    font-size: 17px;
-    line-height: 1.6;
+.card{
+    width:100%;
+    max-width:430px;
+    max-height:92vh;
+
+    padding:30px 22px;
+
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:28px;
+
+    box-shadow:0 15px 50px rgba(0,0,0,.45);
 }
 
-button {
-    padding: 13px 25px;
-    border: none;
-    border-radius: 30px;
-    background: white;
-    color: #ff4f81;
-    font-weight: bold;
-    font-size: 16px;
+h1{
+    font-size:35px;
+    margin:10px 0 15px;
 }
 
-#pesan {
-    display: none;
-    margin-top: 20px;
+h2{
+    font-size:27px;
 }
 
-audio {
-    width: 100%;
-    margin-top: 20px;
+p{
+    line-height:1.7;
+    font-size:17px;
 }
 
-.heart {
-    position: absolute;
-    bottom: -30px;
-    font-size: 25px;
-    animation: naik 5s linear forwards;
+button{
+    border:0;
+
+    border-radius:30px;
+
+    padding:14px 28px;
+
+    background:white;
+    color:#ff4f81;
+
+    font-size:16px;
+    font-weight:bold;
+
+    margin-top:15px;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
 }
 
-@keyframes naik {
-    from {
-        transform: translateY(0);
-        opacity: 1;
+button:active{
+    transform:scale(.95);
+}
+
+.photo{
+    width:190px;
+    height:190px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.85);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+#surat{
+    display:none;
+
+    margin-top:20px;
+
+    text-align:left;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.25);
+
+    border-radius:20px;
+
+    max-height:43vh;
+
+    overflow-y:auto;
+
+    scroll-behavior:smooth;
+}
+
+#surat::-webkit-scrollbar{
+    width:5px;
+}
+
+#surat::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.5);
+    border-radius:10px;
+}
+
+audio{
+    width:100%;
+
+    margin-top:20px;
+}
+
+.heart{
+    position:absolute;
+
+    bottom:-30px;
+
+    font-size:24px;
+
+    pointer-events:none;
+
+    animation:naik 5s linear forwards;
+}
+
+@keyframes naik{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
     }
 
-    to {
-        transform: translateY(-110vh);
-        opacity: 0;
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
     }
+
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
 
-    <h1>Hai sisi/Lia sayangg ❤️</h1>
+<!-- HALAMAN PEMBUKA -->
 
-    <p>
-        Aku cuma mau bilang...
-        terima kasih sudah hadir di hidupku.
-    </p>
+<div class="page" id="halaman1">
 
-    <p>
-        Dari sekian banyak orang,
-        entah kenapa hatiku memilih kamu.
-    </p>
+    <div class="card">
 
-    <button onclick="tampilkanPesan()">
-        Klik Aku 💕
-    </button>
+        <div style="font-size:70px;">
+            💌
+        </div>
 
-    <div id="pesan">
-        Aku sayang kamu jangan tinggalin
+        <h1>Untuk Kamu</h1>
 
-        yah sayang kamu tetap jadi orang
+        <p>
+            Ada sesuatu yang ingin aku sampaikan...
+        </p>
 
-        terfavorit aku sayang banget sama 
+        <button onclick="bukaSurat()">
+            Buka Suratnya cinta🥰
+        </button>
 
-        sama kamu,kamu itu kadang ngeselin
-
-        ngangenin, tapi ada 1 hal yang paling
-
-
-        aneh nya itu kenapa setiap kamu manja
-
-        aku angean 😭 tapi gapapa aku suka hehe 🤗
-
-        cayang kamu banyak banyaa muachhh...
-            
-        I LOVE YOU😘💝
     </div>
-
-    <audio controls loop>
-        <source src="assets/lagu.mp3" type="audio/mpeg">
-    </audio>
 
 </div>
 
+
+<!-- HALAMAN UTAMA -->
+
+<div class="page hidden" id="halaman2">
+
+    <div class="card">
+
+        <img
+            src="assets/foto-kamu.png"
+            class="photo"
+            alt="Foto"
+        >
+
+        <h2>my darlingku ❤️</h2>
+
+        <p>
+            Terima kasih sudah hadir
+            dan menjadi bagian dari cerita ini.
+        </p>
+
+        <button onclick="tampilkanSurat()">
+            Baca Pesannya cayang 💌
+        </button>
+
+
+        <!-- SURAT -->
+
+        <div id="surat">
+
+            <p>
+                Hai cayangku🥰 ❤️
+            </p>
+
+            <p>
+                Mungkin aku bukan orang yang paling pandai
+                dalam mengungkapkan perasaan. Kadang ada
+                banyak hal yang ingin aku katakan, tapi
+                sulit untuk menyusunnya menjadi kata-kata
+                yang tepat.
+            </p>
+
+            <p>
+                Tapi kali ini aku ingin mencoba mengatakannya.
+                Terima kasih karena sudah hadir dan menjadi
+                bagian dari cerita hidupku. Kehadiranmu mungkin
+                terlihat sederhana, tapi ternyata bisa memberikan
+                arti yang begitu besar.
+            </p>
+
+            <p>
+                Aku suka bagaimana kehadiran seseorang bisa
+                membuat hari yang biasa saja terasa sedikit
+                lebih berarti. Bahkan percakapan sederhana
+                pun terkadang bisa menjadi sesuatu yang aku
+                ingat lebih lama.
+            </p>
+
+            <p>
+                Aku nggak tahu apa yang akan terjadi di masa
+                depan. Aku juga nggak bisa menjanjikan semuanya
+                akan selalu sempurna. Tapi selama masih ada
+                kesempatan, aku ingin terus menghargai setiap
+                momen yang kita punya.
+            </p>
+
+            <p>
+                Kalau suatu hari kamu sedang lelah, semoga
+                kamu ingat bahwa kamu nggak harus selalu
+                terlihat kuat. Istirahatlah kalau memang lelah,
+                tersenyumlah kalau sedang bahagia, dan jangan
+                takut untuk menjadi dirimu sendiri.
+            </p>
+
+            <p>
+                Aku juga ingin berterima kasih untuk semua
+                hal kecil yang mungkin selama ini nggak pernah
+                kamu sadari. Senyummu, perhatianmu, cerita-ceritamu,
+                bahkan hal-hal sederhana yang kamu lakukan bisa
+                menjadi kenangan yang berharga.
+            </p>
+
+            <p>
+                Aku nggak meminta sesuatu yang sempurna.
+                Aku cuma berharap kita bisa terus saling
+                menghargai, saling mendukung, dan tetap menjadi
+                tempat yang nyaman untuk berbagi cerita.
+            </p>
+
+            <p>
+                Jadi kalau kamu bertanya apa yang ingin aku
+                sampaikan melalui surat kecil ini...
+            </p>
+
+            <p>
+                Jawabannya sederhana:
+            </p>
+
+            <p>
+                <strong>
+                    Terima kasih sudah menjadi seseorang
+                    yang berarti. 💝💝
+                </strong>
+            </p>
+
+            <p>
+                Semoga hari-harimu selalu dipenuhi hal-hal baik.
+                Semoga langkahmu selalu dimudahkan, dan semoga
+                kamu selalu punya alasan untuk tersenyum.
+            </p>
+
+            <p style="text-align:center;">
+                ❤️ 💕 💖 💗 💘
+            </p>
+
+            <div style="text-align:center;">
+
+                <button onclick="kejutan()">
+                    Klik Kejutan nya cayang💕
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MUSIK -->
+
+        <audio id="musik" loop>
+
+            <source
+                src="assets/lagu.mp3"
+                type="audio/mpeg"
+            >
+
+            Browser tidak mendukung audio.
+
+        </audio>
+
+    </div>
+
+</div>
+
+
 <script>
-function tampilkanPesan() {
-    document.getElementById("pesan").style.display = "block";
+
+function bukaSurat(){
+
+    document
+        .getElementById("halaman1")
+        .classList.add("hidden");
+
+    document
+        .getElementById("halaman2")
+        .classList.remove("hidden");
+
+
+    /* MUSIK OTOMATIS */
+
+    const musik =
+        document.getElementById("musik");
+
+    musik.volume = 0.7;
+
+    musik.play().catch(() => {
+
+        console.log(
+            "Browser memblokir autoplay"
+        );
+
+    });
+
 }
 
-function buatHati() {
-    const heart = document.createElement("div");
 
-    heart.className = "heart";
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
+function tampilkanSurat(){
+
+    const surat =
+        document.getElementById("surat");
+
+    surat.style.display = "block";
+
+}
+
+
+function kejutan(){
+
+    alert(
+        "Ewean yukk🤤💝😂😘"
+    );
+
+
+    for(
+        let i = 0;
+        i < 40;
+        i++
+    ){
+
+        setTimeout(
+            buatHati,
+            i * 100
+        );
+
+    }
+
+}
+
+
+function buatHati(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className =
+        "heart";
+
+    heart.innerHTML =
+        [
+            "❤️",
+            "💕",
+            "💖",
+            "💗",
+            "💘"
+        ][
+            Math.floor(
+                Math.random() * 5
+            )
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
     heart.style.animationDuration =
         (3 + Math.random() * 4) + "s";
 
-    document.body.appendChild(heart);
+    document.body.appendChild(
+        heart
+    );
 
-    setTimeout(() => heart.remove(), 7000);
+
+    setTimeout(
+        () => heart.remove(),
+        7000
+    );
+
 }
 
-setInterval(buatHati, 500);
+
+setInterval(
+    buatHati,
+    900
+);
+
 </script>
 
 </body>
