@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Love Story WAN AMEI ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#120008;
+    color:pink;
+    overflow-x:hidden;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    inset:0;
+    background:#120008;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:1s;
+}
+
+.loader{
+    text-align:center;
+}
+
+.loader .heart{
+    font-size:70px;
+    animation:beat 1s infinite;
+}
+
+.loader p{
+    margin-top:15px;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px 20px;
+    background:
+    linear-gradient(rgba(20,0,10,.65),rgba(20,0,10,.85)),
+    url("foto3.jpg") center/cover;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.small{
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:13px;
+    opacity:.8;
+}
+
+.hero h1{
+    font-size:55px;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:#ff4f81;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.7;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 28px;
+    background:#ff477e;
+    color:red;
+    text-decoration:none;
+    border-radius:50px;
+    box-shadow:0 10px 30px rgba(255,50,100,.3);
+}
+
+/* SECTION */
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.title h2{
+    font-size:35px;
+}
+
+.title p{
+    margin-top:10px;
+    opacity:.7;
+}
+
+/* STORY */
+.story{
+    text-align:center;
+    font-size:18px;
+    line-height:2;
+    background:linear-gradient(135deg,#26000e,#160009);
+    padding:35px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+/* COUNTER */
+.counter{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.time-box{
+    background:#21000d;
+    padding:25px 10px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.time-box strong{
+    display:block;
+    font-size:30px;
+    color:#ff5b8a;
+}
+
+.time-box span{
+    font-size:12px;
+    opacity:.7;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+/* LOVE LETTER */
+.letter{
+    background:#fff;
+    color:#38101c;
+    padding:35px;
+    border-radius:10px;
+    transform:rotate(-1deg);
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.letter h3{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+.letter p{
+    line-height:2;
+    font-size:17px;
+}
+
+/* TIMELINE */
+.timeline{
+    border-left:2px solid #ff477e;
+    padding-left:25px;
+}
+
+.event{
+    margin-bottom:35px;
+    position:relative;
+}
+
+.event::before{
+    content:"❤️";
+    position:absolute;
+    left:-43px;
+    top:-3px;
+}
+
+.event h3{
+    color:#ff6690;
+    margin-bottom:8px;
+}
+
+.event p{
+    line-height:1.7;
+    opacity:.8;
+}
+
+/* SECRET */
+.secret{
+    text-align:center;
+}
+
+.secret button{
+    border:0;
+    padding:15px 30px;
+    border-radius:50px;
+    background:#ff477e;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#secretMessage{
+    display:none;
+    margin-top:30px;
+    padding:30px;
+    background:#25000f;
+    border-radius:20px;
+    line-height:2;
+    animation:fade .8s;
+}
+
+/* MUSIC */
+.music{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:100;
+}
+
+.music button{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    background:#ff477e;
+    color:white;
+    font-size:22px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    background:#090005;
+    opacity:.8;
+}
+
+/* HEART */
+.floating-heart{
+    position:fixed;
+    bottom:-30px;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+    z-index:5;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes beat{
+    50%{transform:scale(1.25);}
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .counter{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery img{
+        height:300px;
+    }
+
+    section{
+        padding:60px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loader">
+        <div class="heart">❤️</div>
+        <p> aku Menyiapkan sesuatu buat kamu...</p>
+    </div>
+</div>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="small">
+            A little website for someone special
+            08 DESEMBER 2026.
+        </div>
+
+        <h1>
+            Untuk <span>ayang amei</span> ❤️
+        </h1>
+
+        <p>
+            Dari sekian banyak manusia di dunia,
+            entah bagaimana semesta mempertemukan kita.
+            Dan aku bersyukur karena pernah mengenalmu.
+        </p>
+
+        <a href="#story" class="btn">
+            💕 Lihat Cerita Kita deh
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- CERITA -->
+<section id="story">
+
+<div class="container">
+
+    <div class="title">
+        <h2>Our Story 💕</h2>
+        <p>Sebuah cerita sederhana tentang kita</p>
+    </div>
+
+    <div class="story">
+
+        <p>
+            Semua berawal dari sebuah pertemuan sederhana.
+            Mungkin saat itu kita tidak pernah menyangka
+            bahwa seseorang yang awalnya biasa saja
+            bisa menjadi seseorang yang begitu berarti.
+        </p>
+
+        <br>
+
+        <p>
+            Hari demi hari berlalu.
+            Kita mulai berbagi cerita,
+            tertawa bersama,
+            saling mengerti,
+            dan perlahan menjadi bagian dari kehidupan satu sama lain.
+        </p>
+
+        <br>
+
+        <p>
+            Aku tidak tahu bagaimana akhir dari cerita ini.
+            Tapi untuk sekarang,
+            aku ingin menikmati setiap halaman
+            yang kita tulis bersama. ❤️
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- COUNTER -->
+<section>
+
+<div class="container">
+
+    <div class="title">
+    <h2>Waktu Bersama ⏳</h2>
+
+    <p>
+        ❤️ Kita mulai pada
+        <strong id="tanggalJadian">30 NOVEMBER  2026</strong>
+    </p>
+</div>
+
+    <div class="counter">
+
+        <div class="time-box">
+            <strong id="days">0</strong>
+            <span>senin</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="hours">0</strong>
+            <span>01</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="minutes">0</strong>
+            <span>21</span>
+        </div>
+
+        <div class="time-box">
+            <strong id="seconds">0</strong>
+            <span>59</span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+<section>
+
+<div class="container">
+
+    <div class="title">
+        <h2>Kenangan Kita 📸</h2>
+        <p>Beberapa momen yang ingin selalu kuingat</p>
+    </div>
+
+    <div class="gallery">
+
+        <img src="foto1.png">
+        <img src="foto2.png">
+        <img src="foto3.jpg">
+        <img src="foto4.jpg">
+        <img src="foto5.jpg">
+        <img src="foto6.jpg">
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- SURAT -->
+<section>
+
+<div class="container">
+
+    <div class="title">
+        <h2>Surat Untukmu 💌</h2>
+    </div>
+
+    <div class="letter">
+
+        <h3>Dear ameii ❤️</h3>
+
+        <p>
+            Hai sayangku...
+        </p>
+
+        <br>
+
+        <p>
+            Aku mungkin tidak selalu pandai mengatakan
+            apa yang aku rasakan.
+            Kadang aku hanya diam,
+            kadang juga terlalu banyak bercanda.
+            Tapi ada satu hal yang ingin kamu tahu.
+        </p>
+
+        <br>
+
+        <p>
+            Kehadiranmu berarti.
+            Senyummu berarti.
+            Ceritamu berarti.
+            Bahkan hal-hal kecil tentangmu
+            terkadang bisa membuat hariku menjadi lebih baik.
+        </p>
+
+        <br>
+
+        <p>
+            Terima kasih karena sudah menjadi bagian
+            dari cerita hidupku.
+        </p>
+
+        <br>
+
+        <p>
+            Semoga kita selalu bisa saling menjaga,
+            saling menghargai,
+            dan tetap menjadi tempat nyaman
+            untuk satu sama lain.
+        </p>
+
+        <br>
+
+        <p style="text-align:right;">
+            Dengan penuh cinta,<br>
+            <b>WAN ❤️</b>
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- TIMELINE -->
+<section>
+
+<div class="container">
+
+    <div class="title">
+        <h2>Timeline Kita 🌹</h2>
+    </div>
+
+    <div class="timeline">
+
+        <div class="event">
+            <h3>Hari Pertama</h3>
+            <p>
+                Hari ketika kita pertama kali chatting
+                dan memulai sebuah cerita.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>Mulai Dekat</h3>
+            <p>
+                Kita mulai sering mabar game 
+                berbagi cerita dan tertawa bersama.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>Momen Spesial</h3>
+            <p>
+                Banyak hal kecil yang akhirnya menjadi
+                kenangan besar.
+            </p>
+        </div>
+
+        <div class="event">
+            <h3>Hari Ini ❤️</h3>
+            <p>
+                Kita masih berada di sini,
+                menulis cerita yang belum selesai.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- SECRET -->
+<section>
+
+<div class="container secret">
+
+    <div class="title">
+        <h2>Pesan Rahasia 💖</h2>
+        <p>Ada satu pesan yang belum pernah aku katakan...</p>
+    </div>
+
+    <button onclick="showSecret()">
+        💌 Buka Pesan
+    </button>
+
+    <div id="secretMessage">
+        
+        Selamat ulang tahun, sayangku ❤️🎂
+
+        Semoga di usia yang baru ini, kamu selalu diberikan kesehatan,
+        kebahagiaan, dan dimudahkan dalam setiap langkahmu.
+        Semoga semua impian dan harapan yang kamu punya perlahan
+        bisa menjadi kenyataan.
+
+        Terima kasih sudah hadir di hidupku dan menjadi seseorang
+        yang begitu berarti buatku.
+        Aku mungkin nggak selalu pandai mengungkapkan perasaan,
+        tapi aku ingin kamu tahu kalau aku sangat menghargai keberadaanmu.
+
+        Semoga kita bisa terus bersama, melewati banyak cerita, tawa,
+        dan juga masa-masa sulit.
+        Aku ingin menjadi salah satu orang yang selalu mendukungmu
+        dan melihatmu bahagia.
+
+        Sekali lagi, selamat ulang tahun, sayang. ❤️
+        Semoga hari ini menjadi awal dari banyak hal indah dalam hidupmu.
+         Aku sayang kamu. 🫶🏻
+
+        Kalau nanti dunia terasa terlalu berat,
+        jangan lupa bahwa kamu tidak harus
+        menghadapi semuanya sendirian.
+
+        <br><br>
+
+        Aku mungkin tidak bisa menyelesaikan
+        semua masalahmu,
+        tapi aku akan selalu menghargai
+        setiap cerita yang ingin kamu bagi.
+
+        <br><br>
+
+        <b>
+            Kamu adalah salah satu bagian
+            terindah dari cerita hidupku. ❤️
+        </b>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>Made with PENUH CINTA ❤️</p>
+
+    <p style="margin-top:10px;">
+        Our Little Love Story
+        kita selamannya ❤️
+    </p>
+
+</footer>
+
+
+<!-- MUSIC -->
+<div class="music">
+
+    <button onclick="toggleMusic()" id="musicButton">
+        🎵
+    </button>
+
+</div>
+
+<audio id="music" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+/* LOADING */
+window.addEventListener("load", function(){
+
+    setTimeout(function(){
+
+        document.getElementById("loading").style.opacity="0";
+
+        setTimeout(function(){
+            document.getElementById("loading").style.display="none";
+        },1000);
+
+    },1500);
+
+});
+
+
+/* =========================
+   TANGGAL JADIAN
+   GANTI TANGGAL DI SINI
+========================= */
+
+const startDate = new Date("2026-11-30T14:21:59");
+
+
+function updateCounter(){
+
+    const now = new Date();
+
+    let difference = now - startDate;
+
+    if(difference < 0){
+        difference = 0;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+}
+
+setInterval(updateCounter,1000);
+
+updateCounter();
+
+
+/* SECRET MESSAGE */
+
+function showSecret(){
+
+    const message =
+    document.getElementById("secretMessage");
+
+    message.style.display="block";
+
+}
+
+
+/* MUSIC */
+
+let playing=false;
+
+function toggleMusic(){
+
+    const music =
+    document.getElementById("music");
+
+    const button =
+    document.getElementById("musicButton");
+
+    if(playing){
+
+        music.pause();
+        button.innerHTML="🎵";
+        playing=false;
+
+    }else{
+
+        music.play();
+        button.innerHTML="⏸️";
+        playing=true;
+
+    }
+
+}
+
+function playMusic(){
+
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicButton");
+
+    music.play().then(() => {
+
+        playing = true;
+        button.innerHTML = "⏸️";
+
+    }).catch(() => {
+
+        playing = false;
+
+    });
+
+}
+
+/* Coba putar otomatis */
+window.addEventListener("load", function(){
+
+    setTimeout(function(){
+        playMusic();
+    }, 1800);
+
+});
+
+/* Kalau autoplay diblokir browser,
+   sentuhan pertama akan menjalankan musik */
+document.addEventListener("click", function(){
+
+    if(!playing){
+        playMusic();
+    }
+
+}, {once:true});
+/* FLOATING HEART */
+
+function createHeart(){
+
+    const heart =
+    document.createElement("div");
+
+    heart.className="floating-heart";
+
+    const hearts=[
+        "❤️",
+        "💗",
+        "💖",
+        "💕",
+        "💘",
+        "💓"
+    ];
+
+    heart.innerHTML =
+    hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left =
+    Math.random()*100+"vw";
+
+    heart.style.fontSize =
+    (15+Math.random()*25)+"px";
+
+    heart.style.animationDuration =
+    (4+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },9000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
