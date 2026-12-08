@@ -369,7 +369,7 @@ footer{
             Dan aku bersyukur karena pernah mengenalmu.
         </p>
 
-        <button class="btn" onclick="bukaSurat()">
+       <button class="btn" onclick="bukaSurat()">
     💕 Lihat Cerita Kita deh
 </button>
 
@@ -877,7 +877,19 @@ function createHeart(){
 }
 
 setInterval(createHeart,500);
+function bukaSurat(){
 
+    const surat = document.getElementById("surat");
+    const pesanRahasia = document.getElementById("pesanRahasia");
+
+    surat.style.display = "block";
+    pesanRahasia.style.display = "block";
+
+    surat.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
 </script>
 
 </body>
