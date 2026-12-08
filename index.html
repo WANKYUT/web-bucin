@@ -377,6 +377,7 @@ footer{
 
 </header>
 
+<div id="isiWebsite" style="display:none;">
 
 <!-- CERITA -->
 <section id="story">
@@ -683,6 +684,7 @@ footer{
 
 </footer>
 
+</div>
 
 <!-- MUSIC -->
 <div class="music">
@@ -879,13 +881,11 @@ function createHeart(){
 setInterval(createHeart,500);
 function bukaSurat(){
 
-    const surat = document.getElementById("surat");
-    const pesanRahasia = document.getElementById("pesanRahasia");
+    const isiWebsite = document.getElementById("isiWebsite");
 
-    surat.style.display = "block";
-    pesanRahasia.style.display = "block";
+    isiWebsite.style.display = "block";
 
-    surat.scrollIntoView({
+    document.getElementById("story").scrollIntoView({
         behavior: "smooth"
     });
 
